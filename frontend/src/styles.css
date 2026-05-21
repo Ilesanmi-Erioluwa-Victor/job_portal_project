@@ -1,0 +1,453 @@
+/*
+  Global styles for the SME Job Portal frontend.
+*/
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: #1f2937;
+  background: #f7f9fb;
+}
+
+a {
+  color: #0f766e;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 0.8rem;
+  background: white;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 650;
+}
+
+main {
+  min-height: calc(100vh - 72px);
+}
+
+.container {
+  width: min(1120px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.navbar {
+  height: auto;
+  min-height: 72px;
+  padding: 0.75rem max(1rem, calc((100vw - 1120px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background: white;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.brand,
+.navbar nav,
+.navButton {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.brand {
+  color: #0f172a;
+  font-weight: 800;
+}
+
+.navbar nav {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.navbar a,
+.navButton {
+  border: 0;
+  background: transparent;
+  color: #334155;
+  padding: 0.55rem 0.7rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.navbar a.active {
+  background: #e0f2f1;
+  color: #0f766e;
+}
+
+.hero {
+  background: linear-gradient(135deg, #0f766e, #2563eb);
+  color: white;
+  padding: 4rem 0;
+}
+
+.heroGrid {
+  display: grid;
+  gap: 2rem;
+}
+
+.hero h1 {
+  max-width: 780px;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.02;
+  margin: 0 0 1rem;
+}
+
+.hero p {
+  max-width: 720px;
+  font-size: 1.1rem;
+  color: #ecfeff;
+}
+
+.searchForm {
+  max-width: 760px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem;
+  background: white;
+  border-radius: 10px;
+  color: #1f2937;
+}
+
+.heroActions,
+.actionRow,
+.badgeRow,
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.section {
+  padding: 2rem 0;
+}
+
+.sectionHeader {
+  justify-content: space-between;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+
+.card,
+.formPanel,
+.statCard {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+}
+
+.card {
+  padding: 1rem;
+}
+
+.jobCard {
+  display: grid;
+  gap: 1rem;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+.card h3,
+.card h1 {
+  margin-top: 0;
+}
+
+.muted {
+  color: #64748b;
+}
+
+.jobLocation {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+  color: #475569;
+}
+
+.button {
+  border: 0;
+  border-radius: 8px;
+  background: #0f766e;
+  color: white;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 42px;
+}
+
+.button.secondary {
+  background: #e0f2f1;
+  color: #0f766e;
+}
+
+.button.danger {
+  background: #dc2626;
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+  border-radius: 999px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.badgeGreen {
+  background: #dcfce7;
+  color: #166534;
+}
+.badgeRed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.typeBadge {
+  background: #e0f2fe;
+  color: #075985;
+}
+.PART_TIME {
+  background: #fef3c7;
+  color: #92400e;
+}
+.CONTRACT {
+  background: #ede9fe;
+  color: #5b21b6;
+}
+.appStatus.PENDING {
+  background: #f1f5f9;
+  color: #475569;
+}
+.appStatus.REVIEWED {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+.appStatus.ACCEPTED {
+  background: #dcfce7;
+  color: #166534;
+}
+.appStatus.REJECTED {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.salary {
+  color: #334155;
+  font-weight: 700;
+}
+
+.authPage {
+  min-height: calc(100vh - 72px);
+  padding: 2rem 1rem;
+  display: grid;
+  place-items: start center;
+}
+
+.formPanel {
+  width: min(460px, 100%);
+  padding: 1.5rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.formPanel.wide {
+  width: min(760px, 100%);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.spinnerWrap,
+.emptyState {
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: #64748b;
+}
+
+.spinner {
+  width: 34px;
+  height: 34px;
+  border: 4px solid #d1fae5;
+  border-top-color: #0f766e;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.alert {
+  padding: 0.85rem 1rem;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+
+.errorAlert {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.successAlert {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.iconButton,
+.linkButton {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.linkButton {
+  color: #0f766e;
+  padding: 0;
+}
+
+.fieldError {
+  color: #b91c1c;
+  margin: 0;
+}
+
+.detailLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+  gap: 1rem;
+}
+
+.stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.closedNotice {
+  padding: 1rem;
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 8px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+
+.statCard {
+  padding: 1rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.statCard strong {
+  font-size: 1.8rem;
+  color: #0f766e;
+}
+
+.statCard span {
+  color: #64748b;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 1rem;
+}
+
+.pagination button {
+  border: 1px solid #cbd5e1;
+  background: white;
+  border-radius: 8px;
+  padding: 0.55rem 0.75rem;
+  cursor: pointer;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.pagination .activePage {
+  background: #0f766e;
+  color: white;
+}
+
+@media (max-width: 760px) {
+  .navbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .searchForm,
+  .filters,
+  .detailLayout {
+    grid-template-columns: 1fr;
+  }
+}

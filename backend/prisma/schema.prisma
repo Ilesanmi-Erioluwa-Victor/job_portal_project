@@ -1,0 +1,76 @@
+// Prisma schema for the SME Job Portal MongoDB database.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  EMPLOYER
+  JOBSEEKER
+}
+
+enum JobType {
+  FULL_TIME
+  PART_TIME
+  CONTRACT
+}
+
+enum JobStatus {
+  OPEN
+  CLOSED
+}
+
+enum ApplicationStatus {
+  PENDING
+  REVIEWED
+  ACCEPTED
+  REJECTED
+}
+
+model User {
+  id           String        @id @default(auto()) @map("_id") @db.ObjectId
+  fullName     String
+  email        String        @unique
+  password     String
+  role         Role
+  phone        String?
+  location     String?
+  createdAt    DateTime      @default(now())
+  jobs         Job[]
+  applications Application[]
+}
+
+model Job {
+  id           String        @id @default(auto()) @map("_id") @db.ObjectId
+  title        String
+  company      String
+  location     String
+  description  String
+  requirements String
+  salary       String?
+  type         JobType
+  status       JobStatus     @default(OPEN)
+  employerId   String        @db.ObjectId
+  employer     User          @relation(fields: [employerId], references: [id])
+  applications Application[]
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+model Application {
+  id          String            @id @default(auto()) @map("_id") @db.ObjectId
+  jobId       String            @db.ObjectId
+  job         Job               @relation(fields: [jobId], references: [id])
+  applicantId String            @db.ObjectId
+  applicant   User              @relation(fields: [applicantId], references: [id])
+  coverLetter String
+  resumePath  String
+  status      ApplicationStatus @default(PENDING)
+  appliedAt   DateTime          @default(now())
+
+  @@unique([jobId, applicantId])
+}
